@@ -45,8 +45,8 @@ Search with neither topics nor keywords only when the dealer is browsing ("show 
 
 ## 2. Get enough results
 
-- A fact search returns up to 50 products on one page (a browse 12): 3 facts each for the first 25, 1 after. `total` says how many matched. When `nextCursor` is set, `notShown` lists the products left out: fetch them with `cursor` before answering a "which products…" question.
-- Each product comes with its 3 most relevant facts; `moreFacts` says how many more matched. For comparisons across products, raise `factsPerProduct` (e.g. 5–10) instead of calling `get_product_facts` for each. Call `get_product_facts` (with the same topics) when the dealer is asking about one product, when you're comparing a few products closely, or when the 3 facts don't answer the question.
+- A fact search returns up to 50 products on one page (a browse 12). When the page has 150 matching facts or fewer (narrow topics such as `territory`, `waiting_period` or `transfer`), every matching fact comes back; otherwise 3 facts each for the first 25 products, 1 after. `total` says how many matched. When `nextCursor` is set, `notShown` lists the products left out: fetch them with `cursor` before answering a "which products…" question.
+- When facts are capped, each product comes with its most relevant ones; `moreFacts` says how many more matched. For comparisons across products, raise `factsPerProduct` (e.g. 5–10) instead of calling `get_product_facts` for each. Call `get_product_facts` (with the same topics) when the dealer is asking about one product, when you're comparing a few products closely, or when the 3 facts don't answer the question.
 - `notStated` means the product's documents don't mention that topic. It does not mean "no". Say "the documents don't say".
 - A product missing from fact results has no matching fact. It may still offer the thing: its documents may just not say so. Never present absence as a "no".
 
