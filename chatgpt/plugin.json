@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dealermarkets",
+  "version": "0.1.0",
+  "description": "Search the DealerMarkets catalog of F&I products for auto dealers, and get answers on coverage, eligibility and terms from each product's documents.",
+  "author": {
+    "name": "DealerMarkets, LLC",
+    "url": "https://www.dealermarkets.com"
+  },
+  "homepage": "https://www.dealermarkets.com",
+  "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
+  "license": "MIT",
+  "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DealerMarkets",
+        "shortDescription": "Find F&I products for dealers",
+        "longDescription": "DealerMarkets is a marketplace where auto dealers find F&I products from providers, such as vehicle service contracts, GAP, tire and wheel, theft protection, key replacement and appearance protection.\n\nWith this plugin you can:\n- search the catalog by product type, provider, state or dealer type (new car, independent, RV, powersports, marine and others);\n- ask about products, such as what's covered, which vehicles are eligible, how claims work or whether coverage transfers to a new owner, and get answers taken from each product's documents;\n- compare products on the same question;\n- open a product's page on DealerMarkets for the full details.\n\nIt's for dealership F&I managers, dealer principals and anyone choosing which products a dealership offers.\n\nLimits:\n- Guests see public information only. Verified dealers who sign in also see dealer-only details.\n- No pricing. Enrollment happens on the DealerMarkets site.\n- It only covers products sold in the United States.",
+        "developerName": "DealerMarkets, LLC",
+        "category": "Business",
+        "capabilities": [
+          "Search F&I products by type, provider, state or dealer type",
+          "Answer questions from each product's documents, with sources",
+          "Compare products on coverage, eligibility and terms"
+        ],
+        "websiteURL": "https://www.dealermarkets.com",
+        "privacyPolicyURL": "https://www.dealermarkets.com/terms",
+        "termsOfServiceURL": "https://www.dealermarkets.com/terms",
+        "defaultPrompt": [
+          "Find vehicle service contracts sold in Texas.",
+          "What GAP products can a new car dealership offer?",
+          "Which products include rental car coverage or roadside assistance?"
+        ]
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "First release. Search the DealerMarkets catalog of F&I and aftermarket products, and ask questions that are answered from each product's documents. It only reads data and shows no pricing."
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+---
+name: compare-products
+description: Compare F&I products from the DealerMarkets marketplace side by side on one or more terms, such as cancellation, waiting periods, eligibility or claims across GAP products or vehicle service contracts. Use when the user asks to compare products, asks which product is best on a term, or wants a table of products, using the DealerMarkets connector's search_products and get_product_facts tools.
+---
+
+# Compare DealerMarkets products
+
+Use this with the search-dealer-markets skill, which explains the tools, topics and keywords.
+
+## Gather enough to compare
+
+1. Search with the filters that define the set (usually `productType`, plus `state` or `industryVertical` if the user gave them) and the topics being compared.
+2. Ask for enough facts per product: set `factsPerProduct` to 10 or more, and `limit` high enough to cover the set (up to 50).
+3. If a product shows `moreFacts`, call `get_product_facts` for it with the same topics.
+4. If the set is large, say how many products matched and compare the most relevant ones, or ask the user to narrow it.
+
+## Answer in a compact table
+
+- One row per product, one column per term compared. Keep each cell to a short phrase, with its source (document and page).
+- When a term differs by plan, name the plan in the cell ("Gold: 30 days; Platinum: none").
+- Write **Not stated** when the product's documents don't mention the term. Never read that as "no".
+- When two documents for the same product disagree, show both in the cell, each with its source.
+- Mark dealer-only facts.
+- Under the table, give two or three lines on what stands out, and say once that facts were extracted by AI and should be checked against the cited documents.
+
+## Guardrails
+
+- No prices, rates or fees from pricing, and no estimates: comparisons are on terms only. Point to each product's **View details** for pricing.
+- Don't rank products as "best" on anything the facts don't support. If the user asks which is best, compare on the terms they care about and leave the choice to them.

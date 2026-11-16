@@ -1,0 +1,15 @@
+{
+  "name": "dealermarkets",
+  "displayName": "DealerMarkets",
+  "version": "0.1.0",
+  "description": "Search the DealerMarkets catalog of F&I products for auto dealers, and get answers on coverage, eligibility and terms from each product's documents.",
+  "author": {
+    "name": "DealerMarkets, LLC",
+    "url": "https://www.dealermarkets.com"
+  },
+  "homepage": "https://www.dealermarkets.com",
+  "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.dealermarkets.com/terms",
+  "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"]
+}
