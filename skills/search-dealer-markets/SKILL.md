@@ -1,67 +1,67 @@
 ---
 name: search-dealer-markets
-description: Search the DealerMarkets marketplace and answer questions about F&I and aftermarket products for auto dealers (vehicle service contracts, GAP, tire and wheel, theft, key replacement, appearance protection and similar). Use when the user asks which products exist, which fit their dealership, or what a product's terms are (coverage, eligibility, exclusions, waiting periods, cancellation, claims, transfer, lender rules, state rules, options), using the DealerMarkets connector's search_products and get_product_facts tools.
+description: Find and compare F&I products (GAP, vehicle service contracts, tire & wheel, theft, key replacement, appearance protection and more) on the DealerMarkets marketplace, and answer questions about their terms from the products' documents. Use whenever a dealer asks which products exist, which fit a lender, vehicle, state or situation, or what a product's terms are (cancellation, waiting periods, exclusions, transfer, claims).
 ---
 
-# Search DealerMarkets
+# Searching DealerMarkets
 
-DealerMarkets is a marketplace where auto dealers find F&I products from providers. The DealerMarkets connector has two tools:
+DealerMarkets is a marketplace of F&I products for auto dealers. The DealerMarkets connector has two tools:
 
-- `search_products` finds products. With `topics` and `keywords` it also returns the facts that match, taken from each product's documents.
-- `get_product_facts` returns every fact for one product, grouped by topic, with a verbatim quote for each.
+- `search_products`: finds products. With `topics` and/or `keywords` it also returns the matching facts from each product's documents.
+- `get_product_facts`: every fact for one product, grouped by topic, with the topics its documents say nothing about (`notStated`).
 
-Facts are extracted from provider documents by AI. Each one names its source document and page, and the plans it applies to.
+## 1. Turn the question into a search
 
-## Turn the question into a search
+Pick the topics the question is about, and add keywords when it names something specific.
 
-Filters narrow which products are searched: `productType` (e.g. "VSC", "GAP", "Tire & Wheel"), `provider`, `state`, `industryVertical` (the dealer type), `vehicleCondition`, `category` and `query` (text in the product name).
-
-Topics and keywords pick the facts:
-
-| Topic | Use it for |
+| Topic | Use for |
 | --- | --- |
-| `coverage` | What's covered, benefits, limits, roadside, rental |
-| `eligibility` | Vehicle age, mileage, value, LTV, new or used |
-| `exclusions` | What isn't covered, excluded vehicles |
-| `waiting_period` | Days or miles before coverage starts |
-| `cancellation` | Cancellation rights, refunds, fees |
-| `claims` | How to file, deadlines, documentation |
-| `transfer` | Transfer to a new owner or vehicle |
-| `lender` | Lender and lienholder rules, captive lenders |
-| `state` | State-specific terms and availability |
-| `options` | Optional add-ons and surcharges |
-| `other` | Administrator, insurer, anything else |
+| `coverage` | what's covered, benefits, limits, rental, towing, deductibles |
+| `eligibility` | which vehicles, mileage, age, use, LTV, loan terms qualify |
+| `exclusions` | what's not covered, excluded vehicles or uses |
+| `waiting_period` | waiting periods before coverage starts |
+| `cancellation` | cancelling, refunds, fees, free-look periods |
+| `claims` | how and when to file, what's needed |
+| `transfer` | transferring to a new owner |
+| `lender` | lender rules, named lenders, finance companies |
+| `state` | state availability and state-specific rules |
+| `options` | add-ons, surcharges, options |
+| `other` | anything else |
 
-Pass `keywords` for a specific name or term, and include abbreviations and synonyms. Matching ignores case and matches inside words. Plan names count as keywords. Examples:
+Keywords: a fact matches if it contains any keyword (case-insensitive, matches inside words). So:
+- Add abbreviations and synonyms: `["FMCC", "Ford Motor Credit", "Ford Credit"]`, `["rideshare", "ride share", "Uber", "Lyft"]`, `["salvage", "rebuilt", "branded title"]`, `["electric", "hybrid", "plug-in", "PHEV"]`.
+- Use word stems for variants: `"Canad"` finds Canada and Canadian, `"transfer"` finds transferable.
+- Avoid short keywords that hide inside other words: "EV" matches "level" and "every", "rent" matches "current". Use a longer form ("electric vehicle", "rental") instead.
+- Keep keywords specific. A generic word like "fee" or "coverage" either adds nothing (topics already do that) or misses facts worded differently. For "which products charge a cancellation fee", use topic `cancellation` with `["fee", "charge", "penalty"]`, and read the facts.
+- When a question is about a broad topic (e.g. "which products have a waiting period?"), use the topic alone, no keywords.
 
-- "Which GAP products work with Ford Motor Credit?" → `productType: "GAP"`, `topics: ["lender"]`, `keywords: ["FMCC", "Ford Motor Credit", "Ford Credit"]`
-- "Are rideshare vehicles excluded?" → `topics: ["exclusions", "eligibility"]`, `keywords: ["rideshare", "Uber", "Lyft", "TNC"]`
-- "Can you cover a salvage title?" → `topics: ["eligibility", "exclusions"]`, `keywords: ["salvage", "rebuilt", "branded title"]`
-- "Is there a waiting period on the VSCs?" → `productType: "VSC"`, `topics: ["waiting_period"]`
+Filters: when the dealer names a product type, Brand or state, pass `productType`, `provider` or `state` as well. Use the marketplace's product type names: "VSC" (not "Vehicle Service Contract"), "GAP", "Tire & Wheel", "Key Replacement", "Windshield" and so on. An unknown name returns the list of available ones; retry with the right one.
 
-Search with neither topics nor keywords when the question is only about which products exist ("VSCs sold in Texas", "GAP for new car dealers"). Those results show full product cards.
+If a search with topics and keywords finds nothing, retry once with the keywords alone: the fact may be filed under a topic you didn't pick (e.g. "US and Canada" sits under coverage). Only then conclude the documents don't mention it.
 
-A product missing from a fact search has no matching fact. Its documents may simply not mention the topic: say that, rather than saying the product doesn't offer it.
+Search with neither topics nor keywords only when the dealer is browsing ("show me GAP products", "what theft products are there?"). That returns full product cards without facts.
 
-## When to call get_product_facts
+## 2. Get enough results
 
-- A result shows `moreFacts`: more facts matched than were returned. Fetch them with the same topics.
-- The user asks about one product, or asks what a plan includes.
-- The user wants the exact wording: the quote is only in `get_product_facts`.
+- A search returns 12 products per page. `total` says how many matched. If there are more and the dealer wants the full picture (a comparison, "which products…"), pass `nextCursor`, or ask for `limit` up to 50.
+- Each product comes with its 3 most relevant facts; `moreFacts` says how many more matched. For comparisons across products, raise `factsPerProduct` (e.g. 5–10) instead of calling `get_product_facts` for each. Call `get_product_facts` (with the same topics) when the dealer is asking about one product, when you're comparing a few products closely, or when the 3 facts don't answer the question.
+- `notStated` means the product's documents don't mention that topic. It does not mean "no". Say "the documents don't say".
+- A product missing from fact results has no matching fact. It may still offer the thing: its documents may just not say so. Never present absence as a "no".
 
-`notStated` lists topics the product's documents say nothing about. That means the documents are silent, not that the answer is no.
+## 3. Answer
 
-## How to answer
+- The product cards appear beside your answer with the name, Brand and a **View details** link, but they don't show the facts. Put the facts in your answer.
+- Lead with the direct answer, then one short entry per product: the product name, the relevant facts in plain words, and the source for each fact, e.g. "(Product brochure, p.2)". When a fact has `sourceUrl`, make the source a link to it.
+- Say which plans a fact applies to. `plans` lists them, `"all"` means every plan, and a fact without `plans` comes from a document that doesn't say: don't present it as true of every plan. For "what does plan X include?", call `get_product_facts` and use the facts tagged with that plan or `"all"`.
+- A fact can carry a topic without answering the question (e.g. "coverage starts on the purchase date" under waiting period). Say what it does and doesn't tell the dealer.
+- If documents disagree (e.g. two different benefit limits), say so and give both, each with its source.
+- Don't state anything a fact doesn't support.
+- Keep it scannable: a short list or a compact table. For side-by-side comparisons, use a table with one row per product.
 
-- Lead with the product cards. Then answer the question in a few lines per product.
-- Cite each fact's source document and page. When a fact has `sourceUrl`, link the source to it.
-- Say which plans each fact applies to. A fact with `plans: "all"` applies to every plan. A fact without `plans` doesn't say which plans: never present it as true of every plan.
-- When documents disagree (e.g. a benefit amount or a state's availability), show both versions with their sources.
-- Mark dealer-only facts (`dealerOnly: true`) as dealer-only.
+## 4. Guardrails
 
-## Guardrails
-
-- **Never estimate or quote a price.** The tools return no pricing. Say pricing is on DealerMarkets and point to the product's **View details**.
-- **Enrollment and checkout happen on DealerMarkets.** The connector can't enroll anyone, add to a cart or change anything.
-- **Access level.** When a result has a `note` saying only public facts are included, tell the user they're seeing public information only. Suggest signing up for a DealerMarkets account, or, for a dealer whose dealership is pending verification, that verification unlocks dealer-only facts.
-- **Don't go beyond the facts.** Don't state anything about a product that a returned fact doesn't support, and don't fill gaps from general knowledge of the provider.
+- **Pricing:** the tools never return prices and you never estimate, compare or quote one, including "cheapest" or "best value". Say pricing is on DealerMarkets and point to the product's **View details**. Search for the product (or product type) so its card and link appear beside your answer, and offer to compare on terms instead.
+- **Signed out:** when results say the dealer is signed out (or at guest level), tell them once that they're seeing public information only, and that signing in as a verified dealer shows the dealer-only terms from contracts and program guides. If a guest search finds nothing, say that public documents don't mention it, not that no product does it.
+- **Dealer-only facts** are marked `dealerOnly`. You can share them with the signed-in dealer; they have no link.
+- **Enrollment and checkout** happen on DealerMarkets, not in the chat. Search for the product so its card shows, and point to **View details**.
+- Stay on F&I products. Don't use the connector for unrelated questions.
