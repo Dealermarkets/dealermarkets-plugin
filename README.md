@@ -65,4 +65,8 @@ Contact DealerMarkets through [dealermarkets.com](https://www.dealermarkets.com)
 - Check the Claude plugin: `claude plugin validate . --profile directory`
 - Build the ChatGPT package: `scripts/package-chatgpt.sh`, then upload `dist/dealermarkets-<version>.zip` in OpenAI's Plugins dashboard
 - Releases: raise `version` in both manifests. Claude's directory picks up a push to the tracked branch; ChatGPT needs the new ZIP uploaded. New or changed tools ship with a connector deploy and need no plugin release
-- The skills are reviewed like copy before each release
+- This repo is the source of truth for the skills. Edit them here, not in the MCP server's repo
+
+## Licence
+
+Proprietary. Copyright DealerMarkets, LLC, all rights reserved; see [LICENSE](LICENSE). You may use the plugin only to access DealerMarkets' services.

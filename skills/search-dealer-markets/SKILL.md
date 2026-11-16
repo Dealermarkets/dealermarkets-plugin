@@ -58,7 +58,6 @@ A product missing from a fact search has no matching fact. Its documents may sim
 - Say which plans each fact applies to. A fact with `plans: "all"` applies to every plan. A fact without `plans` doesn't say which plans: never present it as true of every plan.
 - When documents disagree (e.g. a benefit amount or a state's availability), show both versions with their sources.
 - Mark dealer-only facts (`dealerOnly: true`) as dealer-only.
-- Say once that facts were extracted by AI and should be checked against the cited document.
 
 ## Guardrails
 

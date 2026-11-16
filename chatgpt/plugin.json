@@ -9,7 +9,7 @@
   },
   "homepage": "https://www.dealermarkets.com",
   "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"],
   "extensions": {
     "com.openai": {

@@ -9,7 +9,7 @@ out="$root/dist/dealermarkets-$version.zip"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
-cp "$root/chatgpt/plugin.json" "$root/chatgpt/mcp.json" "$stage/"
+cp "$root/chatgpt/plugin.json" "$root/chatgpt/mcp.json" "$root/LICENSE" "$stage/"
 cp -R "$root/skills" "$stage/skills"
 [ -d "$root/assets" ] && cp -R "$root/assets" "$stage/assets"
 

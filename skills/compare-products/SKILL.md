@@ -21,9 +21,12 @@ Use this with the search-dealer-markets skill, which explains the tools, topics 
 - Write **Not stated** when the product's documents don't mention the term. Never read that as "no".
 - When two documents for the same product disagree, show both in the cell, each with its source.
 - Mark dealer-only facts.
-- Under the table, give two or three lines on what stands out, and say once that facts were extracted by AI and should be checked against the cited documents.
+- Under the table, give two or three lines on what stands out.
+
+## Recommending a product
+
+When the user asks which product is best, or which fits them, recommend based on what they've told you they need (their vehicles, lenders, states, dealer type, the terms they care about), and name the facts that support it: "For rideshare vehicles, only X covers them (brochure, p.2)." If they haven't said what matters to them, ask, or show how the products differ on the main terms. Never call a product best overall, and never recommend on something no fact supports.
 
 ## Guardrails
 
 - No prices, rates or fees from pricing, and no estimates: comparisons are on terms only. Point to each product's **View details** for pricing.
-- Don't rank products as "best" on anything the facts don't support. If the user asks which is best, compare on the terms they care about and leave the choice to them.
