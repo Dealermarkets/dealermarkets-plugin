@@ -5,10 +5,11 @@ description: Find and compare F&I products (GAP, vehicle service contracts, tire
 
 # Searching DealerMarkets
 
-DealerMarkets is a marketplace of F&I products for auto dealers. The DealerMarkets connector has two tools:
+DealerMarkets is a marketplace of F&I products for auto dealers. The DealerMarkets connector has three tools:
 
 - `search_products`: finds products. With `topics` and/or `keywords` it also returns the matching facts from each product's documents.
 - `get_product_facts`: every fact for one product, grouped by topic, with the topics its documents say nothing about (`notStated`).
+- `show_products`: shows the products you choose to the dealer as a table card, with columns you pick. The search tools show nothing by themselves.
 
 ## 1. Turn the question into a search
 
@@ -41,7 +42,7 @@ Filters: when the dealer names a product type, Brand or state, pass `productType
 
 With keywords, topics rank rather than hide: a product whose keyword matches sit under another topic is still returned (`otherTopicsNote` says how many). Check those facts answer the question. If a search finds nothing, try other keywords before concluding the documents don't mention it.
 
-Search with neither topics nor keywords only when the dealer is browsing ("show me GAP products", "what theft products are there?"). That returns full product cards without facts.
+Search with neither topics nor keywords only when the dealer is browsing ("show me GAP products", "what theft products are there?"). That returns products without facts.
 
 ## 2. Get enough results
 
@@ -50,9 +51,18 @@ Search with neither topics nor keywords only when the dealer is browsing ("show 
 - `notStated` means the product's documents don't mention that topic. It does not mean "no". Say "the documents don't say".
 - A product missing from fact results has no matching fact. It may still offer the thing: its documents may just not say so. Never present absence as a "no".
 
-## 3. Answer
+## 3. Show the products
 
-- The product cards appear beside your answer with the name, Brand and a **View details** link, but they don't show the facts. Put the facts in your answer, and name **every** matching product: never "see the cards" or "and others".
+After searching, call `show_products` once with the products that answer the question, best match first. It draws a table: provider logo, product name (linking to **View details** on DealerMarkets), provider, and the columns you choose.
+
+- **Columns:** 1 or 2 details that answer the question, named for it: "Cancellation fee" and "Refund" for a cancellation question, "Lenders" for a lender question, "Waiting period" for a waiting-period question. For a plain browse, use the product type and one detail that tells the products apart.
+- **Cells:** a short summary of that product's own facts, a few words, e.g. "$50, waived after 60 days". Write "Not stated" when its facts don't say. Never put a price in a cell.
+- **Rows:** every product you name in your answer, up to 50. The card shows the first 5 and **See all** opens the rest, so put the best matches first. Pass `total` when more products matched than you list.
+- Use only product ids the tools returned. Products that aren't on the marketplace are skipped and listed in `missing`.
+
+## 4. Answer
+
+- The table shows a short summary per product. Put the facts, plans and sources in your answer, and name **every** matching product: never "see the table" or "and others".
 - Give each product its own figures (fee, limit, days, amount) from its own facts. Don't generalise one product's rule to others, even from the same Brand.
 - Before answering, check every returned product is either in your answer or ruled out by name ("X's facts are about transfer fees, not cancellation").
 - Lead with the direct answer, then one short entry per product: the product name, the relevant facts in plain words, and the source for each fact, e.g. "(Product brochure, p.2)". When a fact has `sourceUrl`, make the source a link to it. With many products, group them by answer (e.g. "$50 fee: A, B, C (sources)"), still naming each one.
@@ -60,12 +70,12 @@ Search with neither topics nor keywords only when the dealer is browsing ("show 
 - A fact can carry a topic without answering the question (e.g. "coverage starts on the purchase date" under waiting period). Say what it does and doesn't tell the dealer.
 - If documents disagree (e.g. two different benefit limits), say so and give both, each with its source.
 - Don't state anything a fact doesn't support.
-- Keep it scannable: a short list or a compact table. For side-by-side comparisons, use a table with one row per product.
+- Keep it scannable: a short list, grouped by answer. The `show_products` table already gives the side-by-side view, so don't repeat it as a second table.
 
-## 4. Guardrails
+## 5. Guardrails
 
-- **Pricing:** the tools never return prices and you never estimate, compare or quote one, including "cheapest" or "best value". Say pricing is on DealerMarkets and point to the product's **View details**. Search for the product (or product type) so its card and link appear beside your answer, and offer to compare on terms instead.
+- **Pricing:** the tools never return prices and you never estimate, compare or quote one, including "cheapest" or "best value". Say pricing is on DealerMarkets and point to the product's **View details**. Show the product (or the products of that type) with `show_products` so its link appears beside your answer, and offer to compare on terms instead.
 - **Signed out:** when results say the dealer is signed out (or at guest level), tell them once that they're seeing public information only, and that signing in as a verified dealer shows the dealer-only terms from contracts and program guides. If a guest search finds nothing, say that public documents don't mention it, not that no product does it.
 - **Dealer-only facts** are marked `dealerOnly`. You can share them with the signed-in dealer; they have no link.
-- **Enrollment and checkout** happen on DealerMarkets, not in the chat. Search for the product so its card shows, and point to **View details**.
+- **Enrollment and checkout** happen on DealerMarkets, not in the chat. Show the product with `show_products` and point to **View details**.
 - Stay on F&I products. Don't use the connector for unrelated questions.

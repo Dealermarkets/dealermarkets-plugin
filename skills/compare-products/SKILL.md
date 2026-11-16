@@ -1,6 +1,6 @@
 ---
 name: compare-products
-description: Compare F&I products from the DealerMarkets marketplace side by side on one or more terms, such as cancellation, waiting periods, eligibility or claims across GAP products or vehicle service contracts. Use when the user asks to compare products, asks which product is best on a term, or wants a table of products, using the DealerMarkets connector's search_products and get_product_facts tools.
+description: Compare F&I products from the DealerMarkets marketplace side by side on one or more terms, such as cancellation, waiting periods, eligibility or claims across GAP products or vehicle service contracts. Use when the user asks to compare products, asks which product is best on a term, or wants a table of products, using the DealerMarkets connector's search_products, get_product_facts and show_products tools.
 ---
 
 # Compare DealerMarkets products
@@ -16,6 +16,8 @@ Use this with the search-dealer-markets skill, which explains the tools, topics 
 
 ## Answer in a compact table
 
+- Call `show_products` with the compared products and the one or two terms that matter most as its columns (short cells, "Not stated" when the documents don't say). It gives the dealer a card with each product's link to **View details**.
+- When more than two terms are compared, or sources need citing, also write a markdown table in your answer, as below.
 - One row per product, one column per term compared. Keep each cell to a short phrase, with its source (document and page).
 - When a term differs by plan, name the plan in the cell ("Gold: 30 days; Platinum: none").
 - Write **Not stated** when the product's documents don't mention the term. Never read that as "no".
