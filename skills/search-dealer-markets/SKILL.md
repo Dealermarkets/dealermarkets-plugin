@@ -25,12 +25,13 @@ Pick the topics the question is about, and add keywords when it names something 
 | `transfer` | transferring to a new owner |
 | `lender` | lender rules, named lenders, finance companies |
 | `state` | state availability and state-specific rules |
+| `territory` | where coverage applies, where repairs can be made, where the vehicle must be registered (US only, Canada, Mexico) |
 | `options` | add-ons, surcharges, options |
 | `other` | anything else |
 
 Keywords: a fact matches if it contains any keyword (case-insensitive, matches inside words; keywords of 3 characters or fewer, like "EV" or "GAP", match whole words only). So:
 - Add abbreviations, synonyms and the plain word: `["Ford", "FMCC"]` (plain "Ford" also finds facts that only say "Ford"), `["rideshare", "ride share", "Uber", "Lyft"]`, `["salvage", "rebuilt", "branded title"]`, `["electric vehicle", "hybrid", "plug-in", "PHEV"]`, `["rental", "alternate transportation", "transportation expense", "loaner"]`.
-- For where a product can be used or sold, add the wording that limits it too, because US-only clauses rarely name the other country: `["Canad", "outside the United States", "contiguous", "registered outside"]`.
+- For where a product can be used or sold ("can I sell it in Canada?"), use topic `territory` with no keywords: US-only clauses rarely name the other country, and "Canad" also matches "non-Canadian spec" vehicle exclusions.
 - Use word stems for variants: `"Canad"` finds Canada and Canadian, `"transfer"` finds transferable.
 - Longer keywords still match inside other words: "rent" matches "current", "electric" matches "electrical". Prefer the specific form ("rental", "electric vehicle").
 - Keep keywords specific. A generic word like "fee" or "coverage" either adds nothing (topics already do that) or misses facts worded differently. For "which products charge a cancellation fee", use topic `cancellation` with `["fee", "charge", "penalty"]`, and read the facts.
