@@ -15,6 +15,7 @@ It's for dealership F&I managers, dealer principals and anyone choosing which pr
 
 - **The DealerMarkets connector** (`https://mcp.dealermarkets.com/mcp`), a remote MCP server run by DealerMarkets. It has two read-only tools: `search_products` and `get_product_facts`.
 - **Two skills** that tell the AI how to search and answer:
+  - `price-vehicles`: pricing vehicles from digital rate cards (collect the vehicle, pick the class row, show both prices when a detail is missing, cite pages, don't lead with price).
   - `search-dealer-markets`: turning a question into a search, citing sources, and the guardrails (no prices, public information for guests).
   - `compare-products`: side-by-side comparisons in a compact table.
 
@@ -36,7 +37,7 @@ Each answer shows product cards. **View details** opens the product's page on De
 
 - **Guests**, and signed-in users whose dealership isn't verified yet, see public information only: product details and facts from each product's public documents, such as its brochure.
 - **Verified dealers** also see facts from dealer-only documents, marked as dealer-only.
-- **No pricing**, for anyone. The AI points you to DealerMarkets for prices.
+- **Pricing** only from the pricing tools (products with a digital rate card, verified dealers who can open the pricing guide), and only when the dealer asks. Otherwise the AI points you to DealerMarkets for prices.
 - Products sold in the United States only.
 
 Facts are extracted from provider documents by AI. Check anything important against the cited document.
