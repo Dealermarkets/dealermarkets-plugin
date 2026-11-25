@@ -7,7 +7,7 @@ description: Price vehicle service contracts (and other products priced from a p
 
 Some products have a **digital rate card**: the provider's pricing guide as data. Three tools price from it, and they're the only source of prices. Never estimate, round, or work a price out yourself, and never quote one from memory or a document.
 
-- `get_pricing_options(products)`: each guide's programs (new, used, wrap...) with their age and mileage limits, and its coverages, terms and deductibles. No prices.
+- `get_pricing_options()` with no products: every product that has a card (id, name, provider). With `products`: each guide's programs (new, used, wrap...) with their age and mileage limits, and its coverages, terms and deductibles. No prices.
 - `get_class_chart(products, make)`: the guide's class chart rows for that make, plus rows for all makes, the class notes, exclusions and surcharge lines that name particular vehicles.
 - `price_vehicle(quotes)`: dealer cost, computed from the printed rates, with the guide page of every amount.
 
@@ -21,11 +21,11 @@ Providers don't want the marketplace to become a race to the bottom. Only price 
 
 For each vehicle: **year, make, model and trim, new or used, and the odometer for a used vehicle**. Ask for what's missing before pricing; a new vehicle with no odometer given is 0 miles.
 
-Then find the products: the ones the dealer named (search_products to get their ids), or, for "what would it cost on your VSCs", the products of that type. Call `get_pricing_options` to see which coverage, term and deductible to price. If the dealer didn't say, ask, or price one clear default (the coverage and term the dealer usually sells, else the guide's most common, such as 60 months / 100,000 miles with a $100 deductible where printed) and say which you used.
+Then find the products: call `get_pricing_options` with no products once; it lists every product you can price, with its id. Match the dealer's names to it ("Ultra+" is "Vehicle Service Contract - Ultra+"). Don't look products up one by one with `search_products`: its results are large. A product that isn't on the list has no price in the chat. Call `get_pricing_options` with the ids to see which coverage, term and deductible to price. If the dealer didn't say, ask, or price one clear default (the coverage and term the dealer usually sells, else the guide's most common, such as 60 months / 100,000 miles with a $100 deductible where printed) and say which you used.
 
 ## 2. Pick the class chart row
 
-Call `get_class_chart` with the make, then choose the row that describes the vehicle:
+Call `get_class_chart` with the make and every product you're pricing (one call per make), then choose the row that describes the vehicle:
 
 - A row naming the model (and condition, e.g. "4X4 Equipped", "Hybrid", "Diesel") beats "ALL OTHERS", which beats an "ALL" row.
 - Read the row's `program`: some charts differ between new and used.
@@ -36,7 +36,7 @@ Call `get_class_chart` with the make, then choose the row that describes the veh
 
 ## 3. Price
 
-Call `price_vehicle` with one quote per vehicle × product × coverage/term. Pass the surcharge codes you know (`codes`: 4wd for 4WD/AWD/4x4, turbo, diesel, hybrid, 1ton...). When a price depends on something the dealer hasn't said, such as 4WD on a trim sold both ways, the engine (turbo, diesel) or commercial use, **ask**, or pass it in `maybeCodes` so both prices come back. Pass `named` when a namedVehicleSurcharges label names the vehicle (e.g. "Cadillac Northstar").
+Call `price_vehicle` with one quote per vehicle × product × coverage/term. Pass the surcharge codes you know (`codes`: 4wd for 4WD/AWD/4x4, turbo, diesel, hybrid, 1ton...). When a price depends on something the dealer hasn't said, such as 4WD on a trim sold both ways, the engine (turbo, diesel) or commercial use, **ask**, or pass it in `maybeCodes` so both prices come back. Pass `makeGroup` only when the chart row shows one (wrap guides), never the make. Pass `named` when a namedVehicleSurcharges label names the vehicle (e.g. "Cadillac Northstar").
 
 ## 4. Answer
 
