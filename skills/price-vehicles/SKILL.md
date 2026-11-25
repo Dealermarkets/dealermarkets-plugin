@@ -30,6 +30,7 @@ Call `get_class_chart` with the make and every product you're pricing (one call 
 - A row naming the model (and condition, e.g. "4X4 Equipped", "Hybrid", "Diesel") beats "ALL OTHERS", which beats an "ALL" row.
 - Read the row's `program`: some charts differ between new and used.
 - Read the class notes and exclusions: a note can move a class ("NEW VEH - 1 CLASS REDUCTION"), and an excluded vehicle can't be priced. Apply a note only where it's printed for this make; if it's unclear whether it applies, price both classes.
+- **Check every exclusion against the vehicle before pricing**, including ones the dealer would have to look up: weight ("trucks with GVW over 14,000 pounds" excludes an F-450, F-550, Ram 4500/5500 or Silverado 4500HD and up, whatever the trim), body (incomplete chassis, cutaways), use (commercial, rideshare), engine ("multiple turbos"). If the vehicle is clearly excluded, say it isn't eligible, with the page, and don't price it. If it might be (a GVWR near the limit), ask, or give the price only as "if under the limit".
 - When two rows could fit (the trim isn't on the chart, "F150" and "F150 4X4 Equipped" and the dealer didn't say 4x4, a plug-in hybrid against a "Hybrid Models" row), **ask**, or pass both rows in `classRows` and show both prices. Don't pick one silently.
 - No row for the make or model: the vehicle isn't listed. Say so; it isn't eligible on that guide.
 - Always tell the dealer which row you used: "Class 3 (Ford Escape, p.4)".
@@ -41,7 +42,7 @@ Call `price_vehicle` with one quote per vehicle × product × coverage/term. Pas
 ## 4. Answer
 
 - Give each price as **dealer cost** with its page: base rate (p.N) plus each surcharge (label, amount, p.N) = total.
-- `status` `range` (several readings): show the low–high range and what each depends on ("$1,673 if AWD, $1,573 if FWD"). `priced_if_eligible` / `depends_on_age_rule`: the guide doesn't say when the model year changes; give the price and say eligibility depends on it. `ineligible`: give the reason and page. `not_offered`: the guide prints no price for that combination; say which.
+- `status` `range` (several readings): show the low–high range and what each depends on ("$1,673 if AWD, $1,573 if FWD"). `priced_if_eligible` / `depends_on_age_rule`: the guide doesn't say when the model year changes; give the price and say eligibility depends on it. Mention the model year rule only then, not on every eligible vehicle. A note that the guide prints no deductible: label the price "no deductible printed", not with the deductible the dealer asked for. `ineligible`: give the reason and page. `not_offered`: the guide prints no price for that combination; say which.
 - `cardWarnings` (SAMPLE, Effective Date: Pending, WEST RATES): say it with every price from that guide; these aren't final dealer rates.
 - For several vehicles or products, a compact table: one row per vehicle, one column per product, then the details and pages below it. Don't rank products by price unless the dealer asked which is cheapest.
 - Prices are what the guide prints for that vehicle on the stated date; enrollment and contracts are on DealerMarkets.
