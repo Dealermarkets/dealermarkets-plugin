@@ -1,27 +1,36 @@
 ---
 name: price-vehicles
-description: Price vehicle service contracts (and other products priced from a provider's pricing guide) for a dealer's vehicles with the DealerMarkets pricing tools. Use when a dealer asks what a product costs for a vehicle, compares the cost of products or providers for one or more vehicles, or asks whether a vehicle is eligible for a product or which class it's in.
+description: Price DealerMarkets products with the pricing tools - vehicle service contracts and other products priced per vehicle from a provider's pricing guide, and GAP and other products priced by term from their plans. Use when a dealer asks what a product costs (for a vehicle or by term), compares the cost of products or providers, or asks whether a vehicle is eligible for a product or which class it's in.
 ---
 
 # Pricing vehicles on DealerMarkets
 
-Some products have a **digital rate card**: the provider's pricing guide as data. Three tools price from it, and they're the only source of prices. Never estimate, round, or work a price out yourself, and never quote one from memory or a document.
+Products are priced one of two ways, and `get_pricing_options` says which:
 
-- `get_pricing_options()` with no products: every product that has a card (id, name, provider). With `products`: each guide's programs (new, used, wrap...) with their age and mileage limits, and its coverages, terms and deductibles. No prices.
+- `rate_card`: the product has a **digital rate card** (the provider's pricing guide as data) and is priced per vehicle by class: service contracts and the like.
+- `plan_prices`: priced by term from its plans' pricing options, as on the product's DealerMarkets page, no vehicle needed: GAP and the like.
+
+The pricing tools are the only source of prices. Never estimate, round, or work a price out yourself, and never quote one from memory or a document.
+
+- `get_pricing_options()` with no products: **start here for any price.** Every product the dealer can price, by product type, each with its id and `pricedBy`. With `products`: for `rate_card` products, each guide's programs (new, used, wrap...) with their age and mileage limits, and its coverages, terms and deductibles (no prices); for `plan_prices` products, each plan's dealer cost per term band.
 - `get_class_chart(products, make)`: the guide's class chart rows for that make, plus rows for all makes, the class notes, exclusions and surcharge lines that name particular vehicles.
 - `price_vehicle(quotes)`: dealer cost, computed from the printed rates, with the guide page of every amount.
 
-Up to 5 vehicles and 10 products per question. If the dealer asks for more, say so and ask which to price first. A product without a card, or a dealer who can't open its pricing guide (guests, unverified dealers, reps), gets no price: say why, in the tool's words, and point to the product's **View details** on DealerMarkets.
+Up to 5 vehicles and 10 `rate_card` products per question (up to 30 `plan_prices` products). If the dealer asks for more, say so and ask which to price first. A product that isn't on the list, or a dealer who can't see its prices (guests, unverified dealers, reps), gets no price: say why, in the tool's words, and point to the product's **View details** on DealerMarkets.
 
 ## Don't lead with price
 
 Providers don't want the marketplace to become a race to the bottom. Only price when the dealer asks for a price or a cost comparison. When they ask which product fits, answer on coverage and terms (the search skill), and offer pricing as a next step rather than ranking by cost.
 
+## Products priced by term (`plan_prices`)
+
+Call `get_pricing_options` with their ids. To compare a product type ("compare GAP prices"), pass **every** product listed under it, not a sample. It returns each plan's dealer cost per term band: the direct rate, and the reinsured rate plus admin fee where the provider shows them, with DealerMarkets' markup included. Show them as a table, a row per product and plan and a column per term band, labelling each figure (Direct $305, Reinsured $42 + $25 admin fee). Say when providers' bands differ (a 0–60 price covers both 0–48 and 49–60), and in one sentence which products have no prices and why. Rank by price only when asked. The steps below are for `rate_card` products.
+
 ## 1. Collect the vehicle
 
 For each vehicle: **year, make, model and trim, new or used, and the odometer for a used vehicle**. Ask for what's missing before pricing; a new vehicle with no odometer given is 0 miles.
 
-Then find the products: call `get_pricing_options` with no products once; it lists every product you can price, with its id. Match the dealer's names to it ("Ultra+" is "Vehicle Service Contract - Ultra+"). Don't look products up one by one with `search_products`: its results are large. A product that isn't on the list has no price in the chat. Call `get_pricing_options` with the ids to see which coverage, term and deductible to price. If the dealer didn't name a coverage level, ask which (name the guide's levels), or price one and say which. If they didn't name a term or deductible, leave it out of `price_vehicle`: it prices the product type's standard term and deductible (`defaultTerms` in `get_pricing_options`) and lists them in `defaultsUsed`. Say which you used and offer to change them.
+Then find the products: call `get_pricing_options` with no products once; it lists every product you can price, with its id and how it's priced. Match the dealer's names to it ("Ultra+" is "Vehicle Service Contract - Ultra+"). Don't look products up one by one with `search_products`: its results are large. A product that isn't on the list has no price in the chat. Call `get_pricing_options` with the ids to see which coverage, term and deductible to price. If the dealer didn't name a coverage level, ask which (name the guide's levels), or price one and say which. If they didn't name a term or deductible, leave it out of `price_vehicle`: it prices the product type's standard term and deductible (`defaultTerms` in `get_pricing_options`) and lists them in `defaultsUsed`. Say which you used and offer to change them.
 
 ## 2. Pick the class chart row
 

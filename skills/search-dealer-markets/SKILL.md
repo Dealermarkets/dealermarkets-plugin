@@ -60,7 +60,7 @@ Search with neither topics nor keywords only when the dealer is browsing ("show 
 
 ## 4. Guardrails
 
-- **Pricing:** `search_products` and `get_product_facts` hold no prices, and you never estimate, compare or quote one, including "cheapest" or "best value". When the dealer asks for a price and the connector has the pricing tools (`get_pricing_options`, `get_class_chart`, `price_vehicle`), follow the `price-vehicles` skill. Otherwise say pricing is on DealerMarkets and point to the product's **View details**. Don't bring up price unprompted.
+- **Pricing:** `search_products` and `get_product_facts` hold no prices, and you never estimate, compare or quote one, including "cheapest" or "best value". When the dealer asks for a price and the connector has the pricing tools (`get_pricing_options`, then `get_class_chart` and `price_vehicle` for products priced per vehicle), follow the `price-vehicles` skill. Otherwise say pricing is on DealerMarkets and point to the product's **View details**. Don't bring up price unprompted.
 - **Signed out:** when results say the dealer is signed out (or at guest level), tell them once that they're seeing public information only, and that signing in as a verified dealer shows the dealer-only terms from contracts and program guides. If a guest search finds nothing, say that public documents don't mention it, not that no product does it.
 - **Dealer-only facts** are marked `dealerOnly`. You can share them with the signed-in dealer; they have no link.
 - **Enrollment and checkout** happen on DealerMarkets, not in the chat. Search for the product so its card shows, and point to **View details**.
