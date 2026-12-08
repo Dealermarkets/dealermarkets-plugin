@@ -1,7 +1,7 @@
 {
   "name": "dealermarkets",
   "displayName": "DealerMarkets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search the DealerMarkets catalog of F&I products for auto dealers, and get answers on coverage, eligibility and terms from each product's documents.",
   "author": {
     "name": "DealerMarkets, LLC",

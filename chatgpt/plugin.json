@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dealermarkets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search the DealerMarkets catalog of F&I products for auto dealers, and get answers on coverage, eligibility and terms from each product's documents.",
   "author": {
     "name": "DealerMarkets, LLC",
@@ -27,6 +27,8 @@
         "websiteURL": "https://www.dealermarkets.com",
         "privacyPolicyURL": "https://www.dealermarkets.com/terms",
         "termsOfServiceURL": "https://www.dealermarkets.com/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
         "defaultPrompt": [
           "Find vehicle service contracts sold in Texas.",
           "What GAP products can a new car dealership offer?",

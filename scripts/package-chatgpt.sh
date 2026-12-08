@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the ChatGPT plugin ZIP (Agent Plugins format) into dist/.
-# Layout at the ZIP root: plugin.json, mcp.json, skills/ (and assets/ once there are icons).
+# Layout at the ZIP root: plugin.json, mcp.json, skills/, assets/.
 set -eu
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
