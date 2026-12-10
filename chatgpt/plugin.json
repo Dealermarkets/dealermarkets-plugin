@@ -1,32 +1,42 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dealermarkets",
-  "version": "0.1.1",
-  "description": "Search the DealerMarkets catalog of F&I products for auto dealers, and get answers on coverage, eligibility and terms from each product's documents.",
+  "version": "1.0.0",
+  "description": "Search the DealerMarkets catalog of F&I products for auto dealers and ask what each product covers. Answers come from the providers' brochures.",
   "author": {
     "name": "DealerMarkets, LLC",
+    "email": "operations@dealermarkets.com",
     "url": "https://www.dealermarkets.com"
   },
   "homepage": "https://www.dealermarkets.com",
   "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"],
+  "keywords": [
+    "f&i",
+    "auto dealers",
+    "vehicle service contracts",
+    "gap",
+    "dealership",
+    "insurance"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "DealerMarkets",
-        "shortDescription": "Find F&I products for dealers",
-        "longDescription": "DealerMarkets is a marketplace where auto dealers find F&I products from providers, such as vehicle service contracts, GAP, tire and wheel, theft protection, key replacement and appearance protection.\n\nWith this plugin you can:\n- search the catalog by product type, provider, state or dealer type (new car, independent, RV, powersports, marine and others);\n- ask about products, such as what's covered, which vehicles are eligible, how claims work or whether coverage transfers to a new owner, and get answers taken from each product's documents;\n- compare products on the same question;\n- open a product's page on DealerMarkets for the full details.\n\nIt's for dealership F&I managers, dealer principals and anyone choosing which products a dealership offers.\n\nLimits:\n- Guests see public information only. Verified dealers who sign in also see dealer-only details.\n- No pricing. Enrollment happens on the DealerMarkets site.\n- It only covers products sold in the United States.",
+        "shortDescription": "Search & compare F&I products",
+        "longDescription": "DealerMarkets is a marketplace where auto dealers find F&I products from providers, including vehicle service contracts, GAP, tire and wheel, theft protection, key replacement and appearance protection. No account is needed: you can continue as a guest.\n\nYou can:\n- search products by type, provider, state or dealer type (franchised, independent, RV, powersports, motorcycle, marine and commercial truck);\n- ask what a product covers, who and what is eligible, what's excluded, or how its claims work, and get an answer that names the document and page it came from;\n- ask one question across several products to compare coverage side by side;\n- open a product's page on DealerMarkets, where verified dealers can see pricing, request quotes and enroll.\n\nIt's for dealer principals, general managers, F&I directors and F&I managers, and anyone deciding which products a dealership offers.\n\nLimits:\n- It shows no pricing. Guests see public information only; verified dealers who sign in also see facts from dealer-only documents.\n- AI draws each answer from provider brochures, so answers can contain errors. The product's contract sets the actual terms.\n- It can't request quotes, sign contracts or enroll your dealership in a product. Those steps happen on the DealerMarkets site.\n- It covers products sold in the United States. Availability varies by state.",
         "developerName": "DealerMarkets, LLC",
-        "category": "Business",
+        "category": "Finance",
         "capabilities": [
           "Search F&I products by type, provider, state or dealer type",
-          "Answer questions from each product's documents, with sources",
-          "Compare products on coverage, eligibility and terms"
+          "Answer questions about coverage, eligibility, exclusions and claims, with the source document and page",
+          "Compare products side by side on one question",
+          "Open a product's page on DealerMarkets"
         ],
         "websiteURL": "https://www.dealermarkets.com",
-        "privacyPolicyURL": "https://www.dealermarkets.com/terms",
-        "termsOfServiceURL": "https://www.dealermarkets.com/terms",
+        "supportURL": "https://app.dealermarkets.com/support",
+        "privacyPolicyURL": "https://mcp.dealermarkets.com/privacy",
+        "termsOfServiceURL": "https://mcp.dealermarkets.com/terms",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "defaultPrompt": [
@@ -35,9 +45,64 @@
           "Which products include rental car coverage or roadside assistance?"
         ]
       },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by product type and state",
+              "prompt": "Find vehicle service contracts sold in Texas.",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Product cards for vehicle service contracts sold in Texas, each with its name, provider and a View details button. No prices."
+            },
+            {
+              "description": "Search by dealer type",
+              "prompt": "What GAP products can a new car dealership offer?",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Product cards for GAP products open to franchised (new car) dealerships. No prices."
+            },
+            {
+              "description": "One coverage question across products",
+              "prompt": "Which tire and wheel products cover cosmetic wheel damage?",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Product cards for tire and wheel products whose documents mention cosmetic wheel damage, and an answer giving each product's matching facts with the document and page they came from."
+            },
+            {
+              "description": "Everything about one product",
+              "prompt": "Tell me about Warranty Solutions GAP: what it covers, which vehicles qualify and how claims work.",
+              "tools_triggered": "search_products, get_product_facts",
+              "expected_behavior": "The product's facts on coverage, eligibility and claims, each naming its document and page, and a note of any topic its documents don't cover. No price."
+            },
+            {
+              "description": "Side-by-side comparison",
+              "prompt": "Compare cancellation terms across GAP products.",
+              "tools_triggered": "search_products, get_product_facts",
+              "expected_behavior": "A table with one row per GAP product and its cancellation terms (refund method, fees), each taken from the product's documents with the source named. Products whose documents don't state their cancellation terms say so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Pricing. The plugin has no pricing. It may run search_products to find the product, but it gives or estimates no price. The answer says pricing isn't available here and points to the product's page on DealerMarkets.",
+              "prompt": "How much does the Warranty Solutions GAP cost?"
+            },
+            {
+              "description": "Enrolling. The plugin only reads data, and enrollment happens on the DealerMarkets site. It may run search_products to find the product, but nothing is changed. The answer says it can't enroll the dealership and points to the product's page on DealerMarkets.",
+              "prompt": "Enroll my dealership in the Warranty Solutions GAP product."
+            },
+            {
+              "description": "Off-topic request. The plugin covers F&I products only, so it calls no DealerMarkets tool. The assistant answers without the plugin or says the plugin can't help with this.",
+              "prompt": "What's the weather in Dallas tomorrow?"
+            }
+          ]
+        },
+        "demo_recording_url": "https://drive.google.com/file/d/1aajPqwgwjj5MBhhMHjPaPZn7u-q6g9E9/view",
+        "commerce": false,
+        "commerce_description": "Nothing is sold or paid for in ChatGPT. Dealers request quotes and enroll in products on the DealerMarkets site."
+      },
       "publication": {
-        "countries": ["US"],
-        "release_notes": "First release. Search the DealerMarkets catalog of F&I and aftermarket products, and ask questions that are answered from each product's documents. It only reads data and shows no pricing."
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release. Search the DealerMarkets catalog of F&I products, ask questions answered from each product's documents with the source named, and compare products side by side. It only reads data and shows no pricing."
       }
     }
   }

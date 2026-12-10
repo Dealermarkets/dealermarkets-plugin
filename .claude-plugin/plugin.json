@@ -10,6 +10,6 @@
   "homepage": "https://www.dealermarkets.com",
   "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
   "license": "SEE LICENSE IN LICENSE",
-  "privacyPolicyUrl": "https://www.dealermarkets.com/terms",
+  "privacyPolicyUrl": "https://mcp.dealermarkets.com/privacy",
   "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"]
 }

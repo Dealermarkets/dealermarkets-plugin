@@ -46,7 +46,7 @@ Facts are extracted from provider documents by AI. Check anything important agai
 - Your questions are turned into searches (product filters, topics and keywords) and sent to the DealerMarkets connector at `mcp.dealermarkets.com`. Nothing is sent anywhere else.
 - If you sign in, the connector uses your DealerMarkets session to read the marketplace as you. It never stores your password.
 - The connector only reads the marketplace. It can't enroll, buy or change anything.
-- Privacy policy and terms: [dealermarkets.com/terms](https://www.dealermarkets.com/terms).
+- Privacy policy: [mcp.dealermarkets.com/privacy](https://mcp.dealermarkets.com/privacy). Terms of use: [mcp.dealermarkets.com/terms](https://mcp.dealermarkets.com/terms). Plain HTML copies of www.dealermarkets.com/terms served by the MCP Worker, because OpenAI's checker can't read the Wix page or the app's JavaScript-rendered `/legal` page.
 
 ## Support
 
