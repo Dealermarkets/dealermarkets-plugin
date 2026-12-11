@@ -11,5 +11,8 @@
   "repository": "https://github.com/Dealermarkets/dealermarkets-plugin",
   "license": "SEE LICENSE IN LICENSE",
   "privacyPolicyUrl": "https://mcp.dealermarkets.com/privacy",
+  "termsOfServiceUrl": "https://mcp.dealermarkets.com/terms",
+  "supportUrl": "https://app.dealermarkets.com/support",
+  "documentationUrl": "https://app.dealermarkets.com/support",
   "keywords": ["f&i", "auto dealers", "vehicle service contracts", "gap", "dealership", "insurance"]
 }
