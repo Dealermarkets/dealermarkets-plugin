@@ -29,4 +29,4 @@ When the user asks which product is best, or which fits them, recommend based on
 
 ## Guardrails
 
-- No prices, rates or fees from pricing, and no estimates: comparisons are on terms only. Point to each product's **View details** for pricing.
+- Comparisons are on terms. Prices only when the dealer asks, and only from the pricing tools (`price-vehicles` skill); never estimate. Without those tools, point to each product's **View details** for pricing.
