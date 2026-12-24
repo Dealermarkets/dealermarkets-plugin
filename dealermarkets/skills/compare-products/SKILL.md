@@ -11,8 +11,8 @@ Use this with the search-dealer-markets skill, which explains the tools, topics 
 
 1. Search with the filters that define the set (usually `productType`, plus `state` or `industryVertical` if the user gave them) and the topics being compared.
 2. Ask for enough facts per product: set `factsPerProduct` to 10 or more, and `limit` high enough to cover the set (up to 50).
-3. If a product shows `moreFacts`, call `get_product_facts` for it with the same topics.
-4. If the set is large, say how many products matched and compare the most relevant ones, or ask the user to narrow it.
+3. If a product shows `moreFacts` and the facts shown don't settle the terms being compared, call `get_product_facts` for it with the same topics.
+4. If the set is large, say how many products matched and compare the most relevant ones, or ask the user to narrow it. `total` counts only products with matching facts; products of the type without any are "Not stated", not missing.
 
 ## Answer in a compact table
 
